@@ -1,0 +1,3 @@
+# Scientific hashes refer to exact saved bytes, including copied source files.
+# Disable line-ending conversion in this revision directory; text stays diffable.
+* -text

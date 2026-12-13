@@ -1,0 +1,53 @@
+{
+  "rows": 51974,
+  "columns": 27,
+  "training": 41579,
+  "evaluation": 10395,
+  "target_bound_max_um": 499.99762629441443,
+  "nonfinite_inputs": 0,
+  "duplicate_X": 0,
+  "duplicate_y": 0,
+  "duplicate_full_rows": 0,
+  "sample_id_min": 1,
+  "sample_id_max": 51974,
+  "seed_counts": {
+    "20260723": 20000,
+    "31415": 19979,
+    "20260721": 9995,
+    "20260725": 2000
+  },
+  "status_counts": {
+    "clean": 51974
+  },
+  "minimum_separation_mm": 0.30542168596427327,
+  "maximum_separation_mm": 9.132354325123028,
+  "below_threshold_count": 0,
+  "stored_separation_max_difference_m": 0.0,
+  "noncanonical_order_count": 0,
+  "minimum_input_coordinates_mm": [
+    -5.830815856270338,
+    -0.7716722589767177,
+    -6.289793105773132,
+    -5.597880057255366,
+    -5.832569838714449,
+    -6.366244517784231
+  ],
+  "maximum_input_coordinates_mm": [
+    6.4241020914827205,
+    6.373750958463128,
+    4.76654073388202,
+    5.8161146201709375,
+    6.58257379915092,
+    0.5166259241697687
+  ],
+  "minima_outside_search_square_count": 0,
+  "f_column_transform_max_difference_m": 0.0,
+  "original_explicit_split_files_available": false,
+  "original_full_test_predictions_available": false,
+  "original_ridge_model_available": false,
+  "original_rf_model_available": false,
+  "original_attempt_logs_available": false,
+  "acceptance_rate": null,
+  "accepted_rows_with_rejected_minimum_candidates": 3943,
+  "rejected_minimum_candidates_in_accepted_rows": 4840
+}

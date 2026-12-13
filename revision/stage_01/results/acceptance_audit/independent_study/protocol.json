@@ -1,0 +1,87 @@
+{
+  "n": 1000,
+  "seed": 159400,
+  "uniform_bounds_m": [
+    -0.0005,
+    0.0005
+  ],
+  "threshold_m": 0.00015,
+  "proposal_order": "fixed before FEM; one solve per proposed configuration; no replacement",
+  "workers": 1,
+  "forward_config": {
+    "geometry": {
+      "electrode_radius_m": 0.01,
+      "nominal_centers_m": [
+        [
+          -0.015188653659887039,
+          0.015188653659887039
+        ],
+        [
+          0.015188653659887039,
+          0.015188653659887039
+        ],
+        [
+          -0.015188653659887039,
+          -0.015188653659887039
+        ],
+        [
+          0.015188653659887039,
+          -0.015188653659887039
+        ]
+      ],
+      "outer_radius_m": 0.05,
+      "electrode_potential_v": 1.0,
+      "outer_potential_v": 0.0,
+      "electrode_potentials_v": null
+    },
+    "mesh": {
+      "characteristic_length_m": 0.002,
+      "boundary_tolerance_m": 1e-09,
+      "gmsh_algorithm": 6,
+      "random_seed": 1,
+      "random_factor": 0.0,
+      "reproducible": true,
+      "size_field": {
+        "outer_mesh_size_m": 0.002,
+        "electrode_boundary_mesh_size_m": 0.0001,
+        "central_region_radius_m": 0.008,
+        "central_mesh_size_m": 0.0001,
+        "central_transition_width_m": 0.001,
+        "electrode_transition_width_m": 0.002
+      }
+    },
+    "solver": {
+      "relative_residual_tolerance": 1e-10,
+      "maximum_principle_tolerance_v": 1e-10
+    },
+    "minima": {
+      "search_half_extent_m": 0.008,
+      "coarse_grid_points_per_axis": 81,
+      "candidate_neighborhood": 3,
+      "maximum_candidates": 24,
+      "optimizer_step_m": 5e-06,
+      "optimizer_ftol": 1e-12,
+      "optimizer_max_iterations": 300,
+      "optimizer_max_line_search_steps": 50,
+      "merge_distance_m": 5e-05,
+      "hessian_step_m": 2.5e-05,
+      "minimum_hessian_eigenvalue_v2_per_m4": 0.0,
+      "invalid_objective_v2_per_m2": 1e+30,
+      "expected_minima": 3
+    }
+  },
+  "robust_minima_config": {
+    "hessian_step_mesh_fractions": [
+      0.005,
+      0.0125,
+      0.025,
+      0.05
+    ],
+    "maximum_hessian_eigenvalue_variation_ratio": 8.0,
+    "internal_facet_distance_mesh_fraction": 0.02,
+    "adjacent_raw_field_jump_ratio": 0.5,
+    "maximum_recovered_psi_ratio": 100.0,
+    "raw_element_source_limit": 24
+  },
+  "note": "Independent current-pipeline study, not recovery of historical acceptance rate. Dedicated fresh-process worker records geometry, mesh, Laplace, recovery and detection failures separately; crash/timeout stages remain explicitly unresolved."
+}

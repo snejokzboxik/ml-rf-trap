@@ -1,0 +1,10 @@
+{
+  "name": "mlp_n8000_s159180",
+  "fit_seconds": 23.610821299997042,
+  "n_training": 8000,
+  "warnings": [],
+  "epochs": 192,
+  "trainable_parameters": 9672,
+  "loss": 0.09567198362545079,
+  "best_validation_r2": 0.7823889719358333
+}

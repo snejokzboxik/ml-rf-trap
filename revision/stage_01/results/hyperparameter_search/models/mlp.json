@@ -1,0 +1,10 @@
+{
+  "name": "optimized_mlp",
+  "fit_seconds": 96.12527030000638,
+  "n_training": 41579,
+  "warnings": [],
+  "epochs": 155,
+  "trainable_parameters": 9672,
+  "loss": 0.1023715335335805,
+  "best_validation_r2": 0.7882192213320529
+}

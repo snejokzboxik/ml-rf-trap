@@ -1,0 +1,19 @@
+{
+  "accepted_configurations": 51974,
+  "attempted_configurations": null,
+  "successful_fem": null,
+  "rejected_configurations": null,
+  "fewer_than_three": null,
+  "more_than_three": null,
+  "insufficient_separation": null,
+  "solver_failures": null,
+  "original_acceptance_rate": null,
+  "explanation": "Only accepted merged records are retained. Contiguous merged sample_id values and rejected_candidate_count are not proposal counts. The latter counts local-minimum candidates within accepted solves.",
+  "evidence": [
+    "src/rf_trap_forward/synthetic_dataset.py:_record_from_solve and _dataset_readme",
+    "src/rf_trap_forward/merge_datasets.py:merge_clean_datasets and write_merged_dataset",
+    "README.md: large raw generated datasets omitted"
+  ],
+  "merged_summary_warning": "merge_datasets.py writes completed_samples=requested_samples=clean rows and solver_failure_count=0 for the merged accepted view. Those values cannot recover source attempt statistics.",
+  "original_mesh_provenance": "Current default central target and submitted LaTeX table specify 100 um (outer target 1 mm). No per-solve mesh metadata remains; agreement with current defaults does not verify historical FEM fidelity."
+}
