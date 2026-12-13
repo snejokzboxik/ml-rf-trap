@@ -1,0 +1,60 @@
+{
+  "os": "Windows 11 (10.0.26300)",
+  "machine": "AMD64",
+  "cpu_model": "AMD Ryzen 5 7430U with Radeon Graphics",
+  "physical_cores": 6,
+  "logical_cores": 12,
+  "total_ram_gb": 15.425,
+  "available_ram_gb": 10.708,
+  "disk_total_gb": 475.75,
+  "disk_free_gb": 90.72,
+  "python_version": "3.12.15 (main, Oct 21 2026, 17:48:33) [MSC v.1944 64 bit (AMD64)]",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "gmsh": "4.15.2",
+    "skfem": "12.0.2",
+    "sklearn": "1.10.0",
+    "joblib": "1.6.0",
+    "pyamg": "5.4.1",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "threadpool_info": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.34.237.2",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "version": null
+    }
+  ],
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  }
+}

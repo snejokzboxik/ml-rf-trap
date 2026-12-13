@@ -1,0 +1,30 @@
+{
+  "inserted_initial": 12,
+  "completed_before_forced_kill": 5,
+  "pre_resume_summary": {
+    "total": 12,
+    "pending": 1,
+    "running": 6,
+    "completed": 5,
+    "failed": 0,
+    "pending_retry": 0,
+    "sum_task_runtime_s": 22.40418890005094,
+    "remaining": 7,
+    "completion_pct": 41.67
+  },
+  "duplicate_register_inserted": 0,
+  "post_resume_summary": {
+    "total": 12,
+    "pending": 0,
+    "running": 0,
+    "completed": 12,
+    "failed": 0,
+    "pending_retry": 0,
+    "sum_task_runtime_s": 52.59784470006707,
+    "remaining": 0,
+    "completion_pct": 100.0
+  },
+  "unique_completed_keys": 12,
+  "recovered_vs_fresh_max_diff_um": 0.0,
+  "resume_passed": true
+}
