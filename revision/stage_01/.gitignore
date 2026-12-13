@@ -12,4 +12,5 @@ results/hyperparameter_search/validation_predictions/*.npz
 environment/git_delivery.json
 environment/archive_receipt.json
 logs/packaging_post_commit.log
+tests/.time-test-*/
 # Final archive is written beside the repository, never inside tracked sources.

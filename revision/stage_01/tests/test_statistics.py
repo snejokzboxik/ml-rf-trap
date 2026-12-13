@@ -140,3 +140,23 @@ def test_future_acceptance_worker_records_solver_and_detection_failures_separate
     assert outcome['ok']==(failed_phase is None)
     if failed_phase: assert outcome['failure_stage']==failed_phase
     else: assert len(outcome['minima_positions_m'])==3 and outcome['accepted_candidate_count']==3
+
+def test_delivery_time_uses_persisted_start_not_rewritten_git_config():
+    from package_results import start_epoch
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='.time-test-',dir=BASE/'tests') as name:
+        tmp=Path(name).resolve(); assert tmp.parent==(BASE/'tests').resolve()
+        saved=tmp/'execution_summary.json'; config=tmp/'config'
+        saved.write_text(json.dumps({'clone_time_epoch':1234.5})); config.write_text('newly rewritten config')
+        assert start_epoch(saved,config)==1234.5
+        config.write_text('rewritten again by branch tracking setup')
+        assert start_epoch(saved,config)==1234.5
+
+def test_archive_time_can_be_read_without_a_git_directory():
+    from package_results import start_epoch
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='.time-test-',dir=BASE/'tests') as name:
+        tmp=Path(name).resolve(); assert tmp.parent==(BASE/'tests').resolve()
+        saved=tmp/'execution_summary.json'
+        saved.write_text(json.dumps({'clone_time_epoch':5678.5}))
+        assert start_epoch(saved,tmp/'nonexistent-config')==5678.5
