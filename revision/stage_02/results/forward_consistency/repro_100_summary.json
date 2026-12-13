@@ -1,0 +1,58 @@
+{
+  "manuscript_reported": {
+    "mean_um": 84.786605,
+    "median_um": 68.877023,
+    "p95_um": 212.973146,
+    "max_um": 536.91577
+  },
+  "runs": {
+    "exp_f_repro_rng42_full_dataset_100_2ad37a6_hist": {
+      "subset": "rng42_full_dataset_100",
+      "h_mm": 0.5,
+      "mesh_tag": "2ad37a6_hist",
+      "attempted": 100,
+      "accepted_three_minima": 100,
+      "matched_points": 300,
+      "mean_um": 82.66224489360464,
+      "median_um": 64.29081487214633,
+      "p95_um": 214.46830165145272,
+      "max_um": 477.28372743740044
+    },
+    "exp_f_repro_rng42_full_dataset_100_104eb11_curr": {
+      "subset": "rng42_full_dataset_100",
+      "h_mm": 0.1,
+      "mesh_tag": "104eb11_curr",
+      "attempted": 100,
+      "accepted_three_minima": 100,
+      "matched_points": 300,
+      "mean_um": 84.3895021669735,
+      "median_um": 65.19900301699789,
+      "p95_um": 211.96436369845864,
+      "max_um": 461.2912530917697
+    },
+    "exp_f_repro_test_split_first_100_2ad37a6_hist": {
+      "subset": "test_split_first_100",
+      "h_mm": 0.5,
+      "mesh_tag": "2ad37a6_hist",
+      "attempted": 100,
+      "accepted_three_minima": 100,
+      "matched_points": 300,
+      "mean_um": 84.7866051208083,
+      "median_um": 68.8770234421815,
+      "p95_um": 212.9731458776413,
+      "max_um": 536.9157700047035
+    },
+    "exp_f_repro_test_split_first_100_104eb11_curr": {
+      "subset": "test_split_first_100",
+      "h_mm": 0.1,
+      "mesh_tag": "104eb11_curr",
+      "attempted": 100,
+      "accepted_three_minima": 100,
+      "matched_points": 300,
+      "mean_um": 85.06501496649777,
+      "median_um": 69.45058360357919,
+      "p95_um": 195.3199296131719,
+      "max_um": 475.04348554304283
+    }
+  }
+}

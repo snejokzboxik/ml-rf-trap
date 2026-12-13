@@ -592,6 +592,111 @@ def export_supplementary_examples(df_c: pd.DataFrame) -> None:
     pd.DataFrame(supp_records).to_csv(STAGE2_DIR / "tables" / "supplementary_examples_table.csv", index=False)
 
 
+def export_paired_h0500_comparisons(db: CheckpointDB, df_f100: pd.DataFrame, df_h100: pd.DataFrame) -> None:
+    """Compare paired historical h=0.500 mm (2ad37a6) vs manuscript h=0.100 mm on Exp F and Exp H."""
+    # Exp F paired comparison
+    items_f500 = db.get_completed_results("exp_f_forward_1000_h0500")
+    if items_f500 and not df_f100.empty:
+        rows_f500 = []
+        per_cfg_3errs = []
+        for item in items_f500:
+            sid = int(item["config_id"])
+            res = item["result"]
+            match = res.get("match_vs_true", {})
+            dists = match.get("distances_um", [])
+            if len(dists) == 3 and res.get("status") == "accepted":
+                per_cfg_3errs.append(dists)
+            rows_f500.append(
+                {
+                    "sample_id": sid,
+                    "status_h0500": res.get("status"),
+                    "fwd_mean_err_h0500_um": match.get("mean_um", np.nan),
+                    "fwd_max_err_h0500_um": match.get("max_um", np.nan),
+                }
+            )
+        df_f500 = pd.DataFrame(rows_f500)
+        merged_f = df_f100.merge(df_f500, on="sample_id", how="inner")
+        merged_f.to_csv(STAGE2_DIR / "results" / "forward_consistency" / "forward_consistency_1000_paired_h0500_vs_h0100.csv", index=False)
+        flat_500 = np.asarray(per_cfg_3errs, dtype=float).ravel() if per_cfg_3errs else np.empty(0)
+        s500 = summarize_array(flat_500)
+        cis500 = bootstrap_config_cis(per_cfg_3errs)
+        s100_rows = pd.read_csv(STAGE2_DIR / "tables" / "forward_consistency_summary.csv")
+        comp_rows = []
+        for _, r in s100_rows.iterrows():
+            k = r["metric"]
+            lo, hi = cis500.get(k, (np.nan, np.nan))
+            comp_rows.append(
+                {
+                    "metric": k,
+                    "h0100_value_um": r["value_um"],
+                    "h0100_ci95_low": r["ci95_low_um"],
+                    "h0100_ci95_high": r["ci95_high_um"],
+                    "h0500_value_um": s500.get(k, np.nan),
+                    "h0500_ci95_low": lo,
+                    "h0500_ci95_high": hi,
+                    "h0100_accepted": int(r["n_accepted"]),
+                    "h0500_accepted": int((df_f500["status_h0500"] == "accepted").sum()),
+                }
+            )
+        pd.DataFrame(comp_rows).to_csv(STAGE2_DIR / "tables" / "forward_consistency_h0500_vs_h0100.csv", index=False)
+
+    # Exp H paired acceptance comparison (McNemar 2x2 table)
+    items_h500 = db.get_completed_results("exp_h_acceptance_1000_h0500")
+    if items_h500 and not df_h100.empty:
+        rows_h500 = [
+            {
+                "proposal_id": int(it["config_id"]),
+                "status_h0500": it["result"].get("status"),
+                "min_sep_h0500_mm": 1000.0 * float(it["result"].get("in_phase", {}).get("min_pairwise_distance_m"))
+                if it["result"].get("in_phase", {}).get("min_pairwise_distance_m") is not None else np.nan,
+            }
+            for it in items_h500
+        ]
+        df_h500 = pd.DataFrame(rows_h500)
+        mh = df_h100.merge(df_h500, on="proposal_id", how="inner")
+        mh.to_csv(STAGE2_DIR / "results" / "acceptance_rate" / "acceptance_rate_1000_paired_h0500_vs_h0100.csv", index=False)
+        a100 = mh["status"] == "accepted"
+        a500 = mh["status_h0500"] == "accepted"
+        n_both = int((a100 & a500).sum())
+        n_100_only = int((a100 & ~a500).sum())
+        n_500_only = int((~a100 & a500).sum())
+        n_neither = int((~a100 & ~a500).sum())
+        disc_n = n_100_only + n_500_only
+        mcnemar_p = float(stats.binomtest(min(n_100_only, n_500_only), disc_n, 0.5).pvalue) if disc_n > 0 else 1.0
+        paired_tbl = pd.DataFrame(
+            [
+                {
+                    "n_total": len(mh),
+                    "h0100_accepted": int(a100.sum()),
+                    "h0100_rate_pct": 100.0 * a100.mean(),
+                    "h0500_accepted": int(a500.sum()),
+                    "h0500_rate_pct": 100.0 * a500.mean(),
+                    "accepted_both": n_both,
+                    "accepted_h0100_only": n_100_only,
+                    "accepted_h0500_only": n_500_only,
+                    "rejected_both": n_neither,
+                    "mcnemar_exact_p": mcnemar_p,
+                }
+            ]
+        )
+        paired_tbl.to_csv(STAGE2_DIR / "tables" / "acceptance_rate_h0500_vs_h0100.csv", index=False)
+
+
+def export_exp_d_summary() -> None:
+    p = STAGE2_DIR / "results" / "interpolation_comparison" / "interp_comparison_results.csv"
+    if not p.is_file():
+        return
+    df = pd.read_csv(p)
+    if df.empty:
+        return
+    rows = []
+    for h_mm, grp in df.groupby("h_mm", sort=True):
+        for col in ("p1_vs_p2_mean_um", "p1_vs_poly_mean_um", "p2_vs_poly_mean_um"):
+            s = summarize_array(grp[col].dropna().to_numpy())
+            rows.append({"h_mm": h_mm, "comparison": col, "n": int(grp[col].notna().sum()), **s})
+    pd.DataFrame(rows).to_csv(STAGE2_DIR / "tables" / "interpolation_comparison_summary.csv", index=False)
+
+
 def main() -> int:
     db_path = STAGE2_DIR / "checkpoints" / "stage02.sqlite"
     with CheckpointDB(db_path) as db:
@@ -605,6 +710,8 @@ def main() -> int:
         print(f"Exported Exp G ({len(df_g)} rows).", flush=True)
         df_i = export_exp_i(db)
         print(f"Exported Exp I ({len(df_i)} rows).", flush=True)
+        export_paired_h0500_comparisons(db, df_f, df_h)
+    export_exp_d_summary()
     export_supplementary_examples(df_c)
     print("Exported supplementary example snapshots and summary tables.", flush=True)
     return 0
