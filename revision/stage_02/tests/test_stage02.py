@@ -141,3 +141,45 @@ def test_fem_core_reproduces_historical_row0() -> None:
     assert res["triangle_count"] == 7384
     m = match_minima_optimal(orig, np.array(res["in_phase"]["minima_m"]))
     assert m["max_um"] < 1.0e-5
+
+
+def test_exported_datasets_provenance_and_figures() -> None:
+    # Crash recovery proof
+    cr = json.loads((STAGE2_DIR / "logs" / "crash_recovery_test.json").read_text(encoding="utf-8"))
+    assert cr["resume_passed"] is True
+
+    # Core result datasets and row counts
+    df_b = pd.read_parquet(STAGE2_DIR / "results" / "mesh_convergence" / "mesh_convergence_200.parquet")
+    assert len(df_b) == 200
+    assert (df_b["h100_status"] == "accepted").all()
+    assert (df_b["h050_status"] == "accepted").all()
+    assert (df_b["h025_status"] == "accepted").all()
+
+    df_c = pd.read_parquet(STAGE2_DIR / "results" / "fine_mesh_validation" / "fine_mesh_10.parquet")
+    assert len(df_c) == 10
+    assert (df_c["h0125_status"] == "accepted").all()
+
+    df_f = pd.read_parquet(STAGE2_DIR / "results" / "forward_consistency" / "forward_consistency_1000.parquet")
+    assert len(df_f) == 1000
+
+    df_h = pd.read_parquet(STAGE2_DIR / "results" / "acceptance_rate" / "acceptance_rate_1000.parquet")
+    assert len(df_h) == 1000
+
+    df_g = pd.read_parquet(STAGE2_DIR / "results" / "noisy_forward_consistency" / "noisy_forward_all.parquet")
+    assert len(df_g) == 1500
+
+    df_i = pd.read_parquet(STAGE2_DIR / "results" / "additional_observables" / "additional_observables_200.parquet")
+    assert len(df_i) == 200
+
+    # Provenance invariants across all 4 source seeds
+    df_p = pd.read_csv(STAGE2_DIR / "results" / "mesh_provenance" / "provenance_30_results.csv")
+    hist = df_p[df_p["mesh_setting"] == "hist_2ad37a6"]
+    assert len(hist) == 30
+    assert float(hist["disc_vs_stored_max_um"].max()) < 1.0e-5
+
+    # All 13 PDF and PNG figures present and non-empty
+    for i in range(1, 14):
+        pdfs = list((STAGE2_DIR / "figures").glob(f"fig{i:02d}_*.pdf"))
+        pngs = list((STAGE2_DIR / "figures").glob(f"fig{i:02d}_*.png"))
+        assert len(pdfs) == 1 and pdfs[0].stat().st_size > 1000
+        assert len(pngs) == 1 and pngs[0].stat().st_size > 1000

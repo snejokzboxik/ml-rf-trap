@@ -21,7 +21,7 @@ import pandas as pd
 from matplotlib.tri import Triangulation
 from numpy.typing import NDArray
 from scipy.ndimage import minimum_filter
-from scipy.optimize import minimize
+from scipy.optimize import minimize, root
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import splu
 from skfem import Basis, ElementTriP1, ElementTriP2, asm
@@ -302,22 +302,25 @@ def local_poly_refine_minima(
         loc = (pts[mask] - p0) / r  # scaled to [-1, 1]
         u = loc[:, 0]
         v = loc[:, 1]
-        phi = potential_v[mask]
+        phi_raw = potential_v[mask]
+        phi_scaled = (phi_raw - np.mean(phi_raw)) / max(float(np.ptp(phi_raw)), 1.0e-12)
         w = (1.0 - np.clip(dists[mask] / (r * 1.01), 0.0, 1.0) ** 3) ** 3
         sw = np.sqrt(w)
         # Degree-3 monomials: 1, u, v, u^2, uv, v^2, u^3, u^2 v, u v^2, v^3
         X = np.column_stack([np.ones_like(u), u, v, u**2, u * v, v**2, u**3, (u**2) * v, u * (v**2), v**3])
-        c, _, _, _ = np.linalg.lstsq(X * sw[:, None], phi * sw, rcond=None)
+        c, _, _, _ = np.linalg.lstsq(X * sw[:, None], phi_scaled * sw, rcond=None)
 
-        def grad_sq(uv: NDArray[np.float64]) -> float:
+        def grad_fn(uv: NDArray[np.float64]) -> NDArray[np.float64]:
             uu, vv = float(uv[0]), float(uv[1])
             gx = c[1] + 2 * c[3] * uu + c[4] * vv + 3 * c[6] * uu**2 + 2 * c[7] * uu * vv + c[8] * vv**2
             gy = c[2] + c[4] * uu + 2 * c[5] * vv + c[7] * uu**2 + 2 * c[8] * uu * vv + 3 * c[9] * vv**2
-            return float(gx * gx + gy * gy)
+            return np.asarray([gx, gy], dtype=float)
 
-        res = minimize(grad_sq, np.zeros(2), method="L-BFGS-B", bounds=((-0.6, 0.6), (-0.6, 0.6)), options={"ftol": 1e-15})
-        p_new = p0 + res.x * r
-        if not res.success:
+        res = root(grad_fn, np.zeros(2), method="hybr")
+        if res.success and np.max(np.abs(res.x)) <= 0.8:
+            p_new = p0 + res.x * r
+        else:
+            p_new = p0.copy()
             all_ok = False
         refined.append(p_new)
     return sort_points_by_polar_angle(np.vstack(refined)), all_ok
@@ -385,16 +388,32 @@ def evaluate_one_interp_case(fem_m: list[list[float]], h_mm: float) -> dict[str,
     return out
 
 
+def _interp_worker(t: dict[str, Any]) -> tuple[str, dict[str, Any], float]:
+    t0 = time.perf_counter()
+    res = evaluate_one_interp_case(t["payload"]["fem_displacements_m"], float(t["mesh_mm"]))
+    res["stratum"] = t["payload"]["stratum"]
+    return t["task_key"], res, time.perf_counter() - t0
+
+
 def main() -> int:
+    import concurrent.futures
+    import multiprocessing as mp
+    from worker import init_worker
+
     parser = argparse.ArgumentParser(description="Experiment D: Gradient interpolation & P2 FEM comparison")
     parser.add_argument("--db", type=Path, default=STAGE2_DIR / "checkpoints" / "stage02.sqlite")
     parser.add_argument("--out-dir", type=Path, default=STAGE2_DIR / "results" / "interpolation_comparison")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--reset", action="store_true")
     args = parser.parse_args()
 
     df25 = pd.read_csv(STAGE2_DIR / "configs" / "exp_d_selected_25.csv")
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     with CheckpointDB(args.db) as db:
+        if args.reset:
+            with db.conn:
+                db.conn.execute("DELETE FROM tasks WHERE experiment_id = 'exp_d_interp';")
         tasks = []
         for _, r in df25.iterrows():
             sid = int(r["sample_id"])
@@ -412,24 +431,31 @@ def main() -> int:
         db.register_tasks(tasks)
         db.recover_interrupted("exp_d_interp")
         pending = db.fetch_pending("exp_d_interp")
-        print(f"Exp D pending tasks: {len(pending)}", flush=True)
-        for i, t in enumerate(pending, start=1):
-            t0 = time.perf_counter()
-            db.mark_running(t["task_key"])
-            try:
-                res = evaluate_one_interp_case(t["payload"]["fem_displacements_m"], float(t["mesh_mm"]))
-                res["stratum"] = t["payload"]["stratum"]
-                db.save_completed(t["task_key"], res, time.perf_counter() - t0)
-                print(
-                    f"[{i}/{len(pending)}] cfg={t['config_id']} h={t['mesh_mm']} "
-                    f"p1_vs_p2={res.get('p1_vs_p2', {}).get('mean_um', float('nan')):.3f}um "
-                    f"p1_vs_poly={res.get('p1_vs_poly', {}).get('mean_um', float('nan')):.3f}um "
-                    f"({time.perf_counter()-t0:.2f}s)",
-                    flush=True,
-                )
-            except Exception as exc:
-                db.save_failed(t["task_key"], type(exc).__name__, str(exc), permanent=True)
-                print(f"[{i}/{len(pending)}] FAILED cfg={t['config_id']}: {exc}", flush=True)
+        print(f"Exp D pending tasks: {len(pending)} (workers={args.workers})", flush=True)
+        if pending:
+            ctx = mp.get_context("spawn")
+            with concurrent.futures.ProcessPoolExecutor(
+                max_workers=args.workers, mp_context=ctx, initializer=init_worker
+            ) as pool:
+                fmap = {}
+                for t in pending:
+                    db.mark_running(t["task_key"])
+                    fmap[pool.submit(_interp_worker, t)] = t
+                for i, fut in enumerate(concurrent.futures.as_completed(fmap), start=1):
+                    t = fmap[fut]
+                    try:
+                        tkey, res, dt = fut.result()
+                        db.save_completed(tkey, res, dt)
+                        print(
+                            f"[{i}/{len(pending)}] cfg={t['config_id']} h={t['mesh_mm']} "
+                            f"p1_vs_p2={res.get('p1_vs_p2', {}).get('mean_um', float('nan')):.3f}um "
+                            f"p1_vs_poly={res.get('p1_vs_poly', {}).get('mean_um', float('nan')):.3f}um "
+                            f"({dt:.2f}s)",
+                            flush=True,
+                        )
+                    except Exception as exc:
+                        db.save_failed(t["task_key"], type(exc).__name__, str(exc), permanent=True)
+                        print(f"[{i}/{len(pending)}] FAILED cfg={t['config_id']}: {exc}", flush=True)
 
         # Export CSV
         completed = db.get_completed_results("exp_d_interp")

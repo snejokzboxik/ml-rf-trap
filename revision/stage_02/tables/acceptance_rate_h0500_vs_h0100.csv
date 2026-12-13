@@ -1,0 +1,2 @@
+n_total,h0100_accepted,h0100_rate_pct,h0500_accepted,h0500_rate_pct,accepted_both,accepted_h0100_only,accepted_h0500_only,rejected_both,mcnemar_exact_p
+1000,1000,100.0,1000,100.0,1000,0,0,0,1.0

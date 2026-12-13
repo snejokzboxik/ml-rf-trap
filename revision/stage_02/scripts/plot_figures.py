@@ -215,8 +215,8 @@ def plot_acceptance_rate() -> None:
     fig, ax = plt.subplots(figsize=(6.8, 3.8))
     y = np.arange(len(df))
     pct = df["pct"].to_numpy()
-    err_lo = pct - df["wilson_ci95_low_pct"].to_numpy()
-    err_hi = df["wilson_ci95_high_pct"].to_numpy() - pct
+    err_lo = np.maximum(0.0, pct - df["wilson_ci95_low_pct"].to_numpy())
+    err_hi = np.maximum(0.0, df["wilson_ci95_high_pct"].to_numpy() - pct)
     ax.barh(y, pct, xerr=[err_lo, err_hi], capsize=3, color="#4c72b0", edgecolor="#222222", alpha=0.88)
     ax.set_yticks(y)
     ax.set_yticklabels(df["category"])
@@ -318,7 +318,7 @@ def plot_interp_comparison() -> None:
             labels.append(f"P1 vs Poly3\n(h={h_mm:.3f} mm)")
     if not groups:
         return
-    ax.boxplot(groups, labels=labels, showfliers=True, patch_artist=True,
+    ax.boxplot(groups, tick_labels=labels, showfliers=True, patch_artist=True,
                boxprops={"facecolor": "#e5f5e0", "edgecolor": "#238b45"},
                medianprops={"color": "#d62728", "lw": 1.5})
     ax.set_ylabel("Mean matched-minimum difference (µm)")
@@ -392,7 +392,7 @@ def plot_provenance_and_decomposition() -> None:
     ]
     vals = [df_d[c].dropna().to_numpy() for c, _ in cols if c in df_d]
     labs = [l for c, l in cols if c in df_d]
-    ax2.boxplot(vals, labels=labs, showfliers=True, patch_artist=True,
+    ax2.boxplot(vals, tick_labels=labs, showfliers=True, patch_artist=True,
                 boxprops={"facecolor": "#deebf7", "edgecolor": "#3182bd"},
                 medianprops={"color": "#d62728", "lw": 1.5})
     ax2.set_yscale("log")
