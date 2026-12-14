@@ -1,0 +1,30 @@
+{
+  "sample_id": 937,
+  "h_mm": 0.00625,
+  "payload": {
+    "task_type": "fem_eval",
+    "fem_displacements_m": [
+      [
+        0.00013141573353201563,
+        -0.0002733030798781266
+      ],
+      [
+        -5.843767012099184e-06,
+        -0.00017554681437255567
+      ],
+      [
+        -0.00039594731131554475,
+        2.685113099046456e-05
+      ],
+      [
+        0.0003018844416143552,
+        -0.00034175239003854147
+      ]
+    ],
+    "solver_mode": "amg_cg",
+    "compute_in_phase": true,
+    "compute_opposite_phase": false,
+    "extract_hessians": false
+  },
+  "sqlite_sha256": "d282f7358368db8d905bbb578ebbf2d10484a12c8c28a7efd3b194c85f46f261"
+}

@@ -1,0 +1,68 @@
+{
+  "task_key": "937_0.00625",
+  "ok": true,
+  "runtime_seconds": 4026.857378899993,
+  "result": {
+    "ok": true,
+    "solver_status": "solved",
+    "solver_method": "amg_cg",
+    "node_count": 5945108,
+    "triangle_count": 11888211,
+    "t_mesh_s": 747.1391065999924,
+    "t_assemble_s": 28.322783400013577,
+    "t_factor_s": 39.33791220001876,
+    "t_solve_s": 120.82461300000432,
+    "t_minima_s": 3090.3952914999973,
+    "in_phase": {
+      "solver_status": "solved",
+      "relative_free_residual": 9.549067013728112e-13,
+      "boundary_error_v": 0.0,
+      "accepted_candidate_count": 3,
+      "rejected_candidate_count": 0,
+      "total_candidate_count": 3,
+      "selected_interpolation_sensitive_count": 0,
+      "minima_m": [
+        [
+          0.0006348025318362186,
+          0.0034602321720071825
+        ],
+        [
+          -0.004499454079293718,
+          -0.001184279652403704
+        ],
+        [
+          0.003550009054645442,
+          -0.0022048546013299407
+        ]
+      ],
+      "min_pairwise_distance_m": 0.006371156662653074,
+      "psi_values": [
+        1.925929944387236e-34,
+        1.5407439555097887e-33,
+        1.7453740121009325e-33
+      ],
+      "hessian_eigenvalues": [
+        [
+          2318.470271218076,
+          2318.8952369200624
+        ],
+        [
+          3773.377994375332,
+          3773.6214117614727
+        ],
+        [
+          3279.661161206643,
+          3280.304591921345
+        ]
+      ],
+      "status": "accepted",
+      "rejection_reason": "",
+      "t_solve_s": 120.82461300000432,
+      "t_minima_s": 3090.3952914999973
+    },
+    "status": "accepted",
+    "rejection_reason": "",
+    "t_total_s": 4026.82909069999,
+    "peak_rss_mb": 825.36328125
+  }
+}
