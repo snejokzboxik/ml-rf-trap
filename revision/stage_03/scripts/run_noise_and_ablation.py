@@ -230,6 +230,32 @@ def run_noise_and_bias(
     )
     csv_out(STAGE3_DIR / "tables" / "synthetic_curvature_noise_summary.csv", curv_sum)
 
+    # 4. Combined spatial coordinate + synthetic curvature noise scenario for MLP-10 (seed 42)
+    rng_comb = np.random.default_rng(159260)
+    comb_rows = []
+    for delta_rel in (0.0, 0.01):
+        for sigma in sigmas_um:
+            n_rep = 1 if (sigma == 0.0 and delta_rel == 0.0) else 20
+            sigma_m = sigma * 1.0e-6
+            for rep in range(n_rep):
+                X_in_p = X_in_clean if sigma == 0.0 else sort_in_phase_minima(X_in_clean + rng_comb.normal(0.0, sigma_m, size=X_in_clean.shape))
+                X_opp_p = X_opp_clean if sigma == 0.0 else (X_opp_clean + rng_comb.normal(0.0, sigma_m, size=X_opp_clean.shape))
+                eig_p = te_df[list(OPP_EIG_COLS)].to_numpy(dtype=float).copy()
+                if delta_rel > 0.0:
+                    eig_p *= np.maximum(1.0 + rng_comb.normal(0.0, delta_rel, size=eig_p.shape), 0.1)
+                X10_comb = np.hstack([X_in_p, X_opp_p, eig_p])
+                m10 = compute_regression_metrics(y_te, mlp10_m.predict(X10_comb))
+                comb_rows.append({"scenario": "synthetic_spatial_plus_curvature", "model_label": "MLP-10", "sigma_um": sigma, "delta_rel_pct": delta_rel * 100.0, "rep": rep, **m10})
+    comb_df = pd.DataFrame(comb_rows)
+    comb_sum = comb_df.groupby(["scenario", "model_label", "sigma_um", "delta_rel_pct"], as_index=False).agg(
+        mae_mean_um=("coordinate_mae_um", "mean"),
+        mae_sd_um=("coordinate_mae_um", "std"),
+        rmse_mean_um=("coordinate_rmse_um", "mean"),
+        pos_err_mean_um=("mean_position_error_um", "mean"),
+    )
+    csv_out(STAGE3_DIR / "results" / "noise_robustness" / "mlp10_combined_noise_summary.csv", comb_sum)
+    csv_out(STAGE3_DIR / "tables" / "mlp10_combined_noise_summary.csv", comb_sum)
+
 
 def run_physical_interpretation_and_ablation(
     tr_df: pd.DataFrame,
@@ -336,6 +362,32 @@ def run_physical_interpretation_and_ablation(
         ),
     }
     json_out(STAGE3_DIR / "results" / "ablation" / "observable_physics_summary.json", opp_stats)
+
+    # 4. Observable redundancy diagnostic: how well can in6 predict opp_pos vs opp_eig?
+    from sklearn.metrics import r2_score
+    X_in6_tr = tr_df[list(RECALC_IN_COLS)].to_numpy(dtype=float)
+    X_in6_te = te_df[list(RECALC_IN_COLS)].to_numpy(dtype=float)
+    red_rows = []
+    for target_name, cols, unit_scale in (
+        ("opp_min_pos_xy", list(OPP_POS_COLS), 1.0e6),
+        ("opp_min_eigs", list(OPP_EIG_COLS), 1.0),
+    ):
+        est_red = build_stage3_estimator("mlp", random_state=42)
+        yt_tr = tr_df[cols].to_numpy(dtype=float)
+        yt_te = te_df[cols].to_numpy(dtype=float)
+        est_red.fit(X_in6_tr, yt_tr)
+        yp_te = np.asarray(est_red.predict(X_in6_te), dtype=float)
+        r2s = r2_score(yt_te, yp_te, multioutput="raw_values")
+        mae_scaled = float(np.mean(np.abs(yp_te - yt_te) * unit_scale))
+        red_rows.append({
+            "predicted_observable": target_name,
+            "mean_r2_from_in6": float(np.mean(r2s)),
+            "comp1_r2": float(r2s[0]),
+            "comp2_r2": float(r2s[1]),
+            "mae_in_native_or_um": mae_scaled,
+        })
+    csv_out(STAGE3_DIR / "results" / "ablation" / "observable_redundancy_from_in6.csv", red_rows)
+    csv_out(STAGE3_DIR / "tables" / "observable_redundancy_from_in6.csv", red_rows)
 
 
 def main(argv: list[str] | None = None) -> int:
