@@ -22,7 +22,7 @@ from rf_trap_forward.dataset import sort_points_by_polar_angle
 STAGE3_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = STAGE3_DIR.parent.parent
 DATA_CSV = REPO_ROOT / "validation_results" / "generated_dataset_merged_51974" / "synthetic_clean_ml.csv"
-ORIG_MLP_JOBLIB = REPO_ROOT / "validation_results" / "inverse_baseline_merged_51974" / "models" / "mlp.joblib"
+ORIG_MLP_JOBLIB = REPO_ROOT / "validation_results" / "inverse_model_merged_51974" / "mlp.joblib"
 
 MICROMETRES_PER_METRE = 1.0e6
 

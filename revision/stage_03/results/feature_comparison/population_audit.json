@@ -1,0 +1,8 @@
+{
+  "dataset_sha256": "6b4b0ad0991fbf71e47d2c308b809db457fab8e6dfa1f24a93fb58ee3480fbeb",
+  "valid_train_n": 4000,
+  "valid_test_n": 1000,
+  "excluded_train_n": 0,
+  "excluded_test_n": 0,
+  "train_test_overlap": 0
+}
