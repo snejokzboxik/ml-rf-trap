@@ -1,0 +1,68 @@
+{
+  "dataset_parquet": "revision/stage_03/datasets/extended_observables_5000.parquet",
+  "dataset_parquet_sha256": "6b4b0ad0991fbf71e47d2c308b809db457fab8e6dfa1f24a93fb58ee3480fbeb",
+  "dataset_csv": "revision/stage_03/datasets/extended_observables_5000.csv",
+  "dataset_csv_sha256": "1911d5065fcef06b7b7c54511b48182090f6f2001e38f5d486b7e9198f81ad32",
+  "source_csv": "validation_results/generated_dataset_merged_51974/synthetic_clean_ml.csv",
+  "source_csv_sha256": "cb728c6d0453f184b360532d5eaeba620a6cefb9048ca6bd852182978ba435ce",
+  "source_commit_sha": "82f40fac4970bdf0b52d0246bc137ae1ea33fc6a",
+  "selection_seed": 20260301,
+  "split_protocol": {
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "numerical_protocol": {
+    "protocol_version": "stage3_v1",
+    "mesh_central_mm": 0.1,
+    "mesh_electrode_mm": 0.1,
+    "mesh_outer_mm": 2.0,
+    "mesh_size_min_mm": 0.1,
+    "mesh_size_max_mm": 1.0,
+    "solver_method": "direct_splu_with_opposite_phase_reuse",
+    "in_phase_potentials_v": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "opposite_phase_potentials_v": [
+      1.0,
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    "minima_mode": "robust",
+    "polar_sort_applied_to_hessians": true
+  },
+  "units": {
+    "displacements_and_coordinates": "metres (m)",
+    "pseudopotential_psi": "V^2 / m^2",
+    "hessian_entries_and_eigenvalues": "V^2 / m^4",
+    "time": "seconds (s)",
+    "memory": "MiB"
+  },
+  "counts": {
+    "n_total": 5000,
+    "n_train": 4000,
+    "n_test": 1000,
+    "n_completed": 5000,
+    "n_valid_in_phase": 5000,
+    "n_valid_opp_phase": 5000,
+    "n_valid_in_hessians": 5000,
+    "n_valid_opp_hessians": 5000,
+    "n_valid_all_features": 5000,
+    "n_valid_all_train": 4000,
+    "n_valid_all_test": 1000,
+    "in_phase_status_counts": {
+      "accepted": 5000
+    },
+    "opp_phase_status_counts": {
+      "accepted": 5000
+    },
+    "mean_t_total_s": 10.975838353939826,
+    "mean_t_opp_solve_s": 0.021194892959785647,
+    "max_peak_rss_mb": 2088.984375,
+    "mean_node_count": 35222.0816,
+    "mean_triangle_count": 68439.1632
+  }
+}

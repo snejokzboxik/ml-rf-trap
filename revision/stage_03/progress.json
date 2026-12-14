@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-14T09:33:54.013511+00:00",
+  "active_experiment": "stage3_fem_5000",
+  "active_workers": 0,
+  "overall": {
+    "total": 5000,
+    "pending": 0,
+    "running": 0,
+    "completed": 5000,
+    "failed": 0,
+    "pending_retry": 0,
+    "remaining": 0,
+    "completion_pct": 100.0,
+    "sum_task_runtime_s": 54902.234
+  },
+  "experiments": {
+    "stage3_fem_5000": {
+      "total": 5000,
+      "pending": 0,
+      "running": 0,
+      "completed": 5000,
+      "failed": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "completion_pct": 100.0,
+      "sum_task_runtime_s": 54902.234
+    }
+  },
+  "session_elapsed_seconds": 9285.86,
+  "session_completed_count": 5000,
+  "session_throughput_tasks_per_min": 32.31,
+  "estimated_remaining_seconds": 0.0,
+  "cpu_percent": 23.4,
+  "ram_used_gb": 10.714,
+  "ram_total_gb": 15.425,
+  "ram_percent": 69.5
+}
