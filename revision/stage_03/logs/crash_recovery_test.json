@@ -1,0 +1,29 @@
+{
+  "inserted_initial": 12,
+  "pre_resume_summary": {
+    "total": 12,
+    "pending": 0,
+    "running": 6,
+    "completed": 6,
+    "failed": 0,
+    "pending_retry": 0,
+    "remaining": 6,
+    "completion_pct": 50.0,
+    "sum_task_runtime_s": 32.927
+  },
+  "duplicate_register_inserted": 0,
+  "post_resume_summary": {
+    "total": 12,
+    "pending": 0,
+    "running": 0,
+    "completed": 12,
+    "failed": 0,
+    "pending_retry": 0,
+    "remaining": 0,
+    "completion_pct": 100.0,
+    "sum_task_runtime_s": 68.833
+  },
+  "unique_completed_configs": 12,
+  "resumed_vs_fresh_max_diff_um": 0.0,
+  "resume_passed": true
+}

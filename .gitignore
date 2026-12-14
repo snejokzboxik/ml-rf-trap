@@ -25,3 +25,9 @@ random_forest.joblib
 /revision/stage_02/checkpoints/*.sqlite*
 /revision/stage_02/supplementary_examples/*.npz
 /revision/stage_02/logs/pilot_*
+
+# Stage 3 large SQLite checkpoints, pickled model binaries, and pilot logs (retained locally and in archive)
+/revision/stage_03/checkpoints/*.sqlite*
+/revision/stage_03/checkpoints/models/*.joblib
+/revision/stage_03/logs/pilot_*
+/revision/stage_03/results/bootstrap/bootstrap_draws_*.npz

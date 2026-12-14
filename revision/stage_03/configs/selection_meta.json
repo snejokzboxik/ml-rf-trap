@@ -1,0 +1,28 @@
+{
+  "source_csv": "validation_results/generated_dataset_merged_51974/synthetic_clean_ml.csv",
+  "source_csv_sha256": "cb728c6d0453f184b360532d5eaeba620a6cefb9048ca6bd852182978ba435ce",
+  "selected_csv": "revision/stage_03/configs/selected_5000.csv",
+  "selected_csv_sha256": "dc209be88fa372d29ea7b86da3b361bf32ba8c0478584257fb5908a33bd97eaf",
+  "git_head_sha": "82f40fac4970bdf0b52d0246bc137ae1ea33fc6a",
+  "split_protocol": {
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "selection_seed": 20260301,
+  "n_train": 4000,
+  "n_test": 1000,
+  "n_total": 5000,
+  "source_seed_counts_train": {
+    "31415": 1519,
+    "20260721": 801,
+    "20260723": 1521,
+    "20260725": 159
+  },
+  "source_seed_counts_test": {
+    "31415": 395,
+    "20260721": 186,
+    "20260723": 385,
+    "20260725": 34
+  },
+  "train_test_overlap_count": 0
+}
