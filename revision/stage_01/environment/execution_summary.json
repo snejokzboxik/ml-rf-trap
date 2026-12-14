@@ -1,0 +1,42 @@
+{
+  "groups": {
+    "original_refits": {
+      "fits": 4,
+      "fit_seconds": 139.7474682000029,
+      "warnings": 0
+    },
+    "selection_candidates": {
+      "fits": 19,
+      "fit_seconds": 671.729096399984,
+      "warnings": 0
+    },
+    "selected_refits": {
+      "fits": 3,
+      "fit_seconds": 159.83775959999184,
+      "warnings": 0
+    },
+    "learning_fits": {
+      "fits": 18,
+      "fit_seconds": 890.2750594000099,
+      "warnings": 0
+    }
+  },
+  "sum_fit_seconds": 1861.5893835999887,
+  "perturbation_case_seconds": 149.68825090004248,
+  "test_results": {
+    "passed": 43,
+    "failed": 0,
+    "errors": 0,
+    "status": "passed",
+    "log": "logs/final_tests.log",
+    "skipped": 0,
+    "xml": "environment/pytest_results.xml"
+  },
+  "perturbation_cases": 153,
+  "generated_at": "2026-12-13T18:16:47.221193+03:00",
+  "clone_time_epoch": 1797171111.001484,
+  "elapsed_since_clone_seconds": 3896.202704668045,
+  "blas_threads": 1,
+  "rf_workers": 2,
+  "note": "Fit-only seconds exclude checkpoint compression. Perturbation case time includes case I/O. End-to-end wall time includes code, audit, waits and I/O; analyses overlapped sequential model fitting."
+}

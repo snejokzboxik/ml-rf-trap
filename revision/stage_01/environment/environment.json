@@ -1,0 +1,23 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "versions": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "gmsh": "4.15.2",
+    "scikit-fem": "12.0.2",
+    "pytest": "9.2.0",
+    "pymupdf": "2.2"
+  },
+  "logical_cpus": 12,
+  "blas_threads": 1,
+  "rf_workers": 2,
+  "initial_commit": "5b48e4652b5ca51528f2d00e551017eeb8d04c44",
+  "dataset_sha256": "cb728c6d0453f184b360532d5eaeba620a6cefb9048ca6bd852182978ba435ce",
+  "model_sha256": "c914316ec094243cba6a796fb41f7f3352cf98691e5a2c9a8c5d8bed1a796a5e"
+}

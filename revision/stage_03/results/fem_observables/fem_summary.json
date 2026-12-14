@@ -1,0 +1,24 @@
+{
+  "n_total": 5000,
+  "n_train": 4000,
+  "n_test": 1000,
+  "n_completed": 5000,
+  "n_valid_in_phase": 5000,
+  "n_valid_opp_phase": 5000,
+  "n_valid_in_hessians": 5000,
+  "n_valid_opp_hessians": 5000,
+  "n_valid_all_features": 5000,
+  "n_valid_all_train": 4000,
+  "n_valid_all_test": 1000,
+  "in_phase_status_counts": {
+    "accepted": 5000
+  },
+  "opp_phase_status_counts": {
+    "accepted": 5000
+  },
+  "mean_t_total_s": 10.975838353939826,
+  "mean_t_opp_solve_s": 0.021194892959785647,
+  "max_peak_rss_mb": 2088.984375,
+  "mean_node_count": 35222.0816,
+  "mean_triangle_count": 68439.1632
+}

@@ -20,3 +20,14 @@ random_forest.joblib
 # Auxiliary overlapping source data retained locally, not primary Git results.
 /validation_results/generated_dataset_10000/
 /validation_results/generated_dataset_10000_qa/
+
+# Stage 2 large checkpoint databases and raw binary field dumps (retained locally and in archive)
+/revision/stage_02/checkpoints/*.sqlite*
+/revision/stage_02/supplementary_examples/*.npz
+/revision/stage_02/logs/pilot_*
+
+# Stage 3 large SQLite checkpoints, pickled model binaries, and pilot logs (retained locally and in archive)
+/revision/stage_03/checkpoints/*.sqlite*
+/revision/stage_03/checkpoints/models/*.joblib
+/revision/stage_03/logs/pilot_*
+/revision/stage_03/results/bootstrap/bootstrap_draws_*.npz

@@ -1,0 +1,12 @@
+figure_id,stem,placement,description
+fig01,fig01_coordinate_mae_comparison,Main Manuscript,"Held-out coordinate MAE across MLP-6/8/10/16, references, Ridge, and RF"
+fig02,fig02_coordinate_rmse_comparison,Supplementary Material,Held-out coordinate RMSE across primary and reference models
+fig03,fig03_paired_improvement_ci,Main Manuscript,"10,000-resample paired bootstrap 95% CIs for MAE reductions"
+fig04,fig04_component_r2_comparison,Main Manuscript,Component-wise R^2 across all 8 physical F-order electrode displacements
+fig05,fig05_position_error_ecdf,Main Manuscript,Empirical CDF of 2D electrode-position error for MLP-6/8/10/16
+fig06,fig06_residual_distribution_comparison,Supplementary Material,Signed coordinate residual distributions
+fig07,fig07_learning_curves,Main Manuscript,Sample efficiency learning curves N_train = 250..4000 (3 seeds)
+fig08,fig08_gaussian_noise_robustness,Main Manuscript,MAE degradation and paired MLP-8 advantage under Gaussian noise sigma = 0..50 um
+fig09,fig09_opposite_phase_minima_distribution,Supplementary Material,2D scatter and radial offset distribution of opposite-phase minima
+fig10,fig10_curvature_observables_distribution,Supplementary Material,Principal Hessian eigenvalues for opposite-phase and in-phase minima
+fig11,fig11_physical_mode_error_decomposition,Main Manuscript / Supplementary,Orthogonal 8D physical symmetry-mode RMSE decomposition explaining physical mechanism

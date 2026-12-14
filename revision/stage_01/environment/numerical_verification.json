@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "independent_prediction_metric_sets": 657,
+  "perturbation_cases": 153,
+  "original_files_checked": 85,
+  "elapsed_seconds": 73.13769689999754,
+  "checks": [
+    "All original tracked files match pre-experiment SHA-256 manifest",
+    "All 19 candidate-selection validation metric sets independently recomputed from saved configuration predictions; no evaluation rows present",
+    "All 153 measurement-perturbation cases have correct generated inputs, IDs, truths, residuals and independently recalculated metrics for all 4 models",
+    "All 18 learning fits verified against saved predictions and disjoint training indices",
+    "All 32 physical FEM component rows independently recomputed, including sign, permutation and R\u00b2",
+    "Directional x/y point errors and paired configuration-bootstrap interval quantiles verified",
+    "Separation-bin counts, weighted MAE and weighted MSE reconcile with the full evaluation partition",
+    "Original and optimized bootstrap first 100 draws reproduced exactly; all 95% CI quantiles verified"
+  ],
+  "note": "Full numerical array/metric verification. Visual inspection is separately recorded in environment/visual_inspection.md."
+}

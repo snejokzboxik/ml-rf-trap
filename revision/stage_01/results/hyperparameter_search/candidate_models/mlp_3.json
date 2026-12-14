@@ -1,0 +1,10 @@
+{
+  "name": "search_mlp_3",
+  "fit_seconds": 98.44565979999606,
+  "n_training": 33263,
+  "warnings": [],
+  "epochs": 193,
+  "trainable_parameters": 35720,
+  "loss": 0.09781868291061341,
+  "best_validation_r2": 0.792606559218589
+}

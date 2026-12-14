@@ -1,0 +1,63 @@
+{
+  "class_name": "<class 'sklearn.compose._target.TransformedTargetRegressor'>",
+  "params": {
+    "check_inverse": true,
+    "func": null,
+    "inverse_func": null,
+    "regressor__memory": null,
+    "regressor__steps": [
+      [
+        "x_scaler",
+        "StandardScaler()"
+      ],
+      [
+        "regressor",
+        "MLPRegressor(batch_size=32, early_stopping=True, hidden_layer_sizes=(128, 64),\n             max_iter=3000, n_iter_no_change=100, random_state=42,\n             validation_fraction=0.15)"
+      ]
+    ],
+    "regressor__transform_input": null,
+    "regressor__verbose": false,
+    "regressor__x_scaler": "StandardScaler()",
+    "regressor__regressor": "MLPRegressor(batch_size=32, early_stopping=True, hidden_layer_sizes=(128, 64),\n             max_iter=3000, n_iter_no_change=100, random_state=42,\n             validation_fraction=0.15)",
+    "regressor__x_scaler__copy": true,
+    "regressor__x_scaler__with_mean": true,
+    "regressor__x_scaler__with_std": true,
+    "regressor__regressor__activation": "relu",
+    "regressor__regressor__alpha": 0.0001,
+    "regressor__regressor__batch_size": 32,
+    "regressor__regressor__beta_1": 0.9,
+    "regressor__regressor__beta_2": 0.999,
+    "regressor__regressor__early_stopping": true,
+    "regressor__regressor__epsilon": 1e-08,
+    "regressor__regressor__hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "regressor__regressor__learning_rate": "constant",
+    "regressor__regressor__learning_rate_init": 0.001,
+    "regressor__regressor__loss": "squared_error",
+    "regressor__regressor__max_fun": 15000,
+    "regressor__regressor__max_iter": 3000,
+    "regressor__regressor__momentum": 0.9,
+    "regressor__regressor__n_iter_no_change": 100,
+    "regressor__regressor__nesterovs_momentum": true,
+    "regressor__regressor__power_t": 0.5,
+    "regressor__regressor__random_state": 42,
+    "regressor__regressor__shuffle": true,
+    "regressor__regressor__solver": "adam",
+    "regressor__regressor__tol": 0.0001,
+    "regressor__regressor__validation_fraction": 0.15,
+    "regressor__regressor__verbose": false,
+    "regressor__regressor__warm_start": false,
+    "regressor": "Pipeline(steps=(('x_scaler', StandardScaler()),\n                ('regressor',\n                 MLPRegressor(batch_size=32, early_stopping=True,\n                              hidden_layer_sizes=(128, 64), max_iter=3000,\n                              n_iter_no_change=100, random_state=42,\n                              validation_fraction=0.15))))",
+    "transformer__copy": true,
+    "transformer__with_mean": true,
+    "transformer__with_std": true,
+    "transformer": "StandardScaler()"
+  },
+  "epochs": 155,
+  "trainable_parameters": 9672,
+  "best_validation_r2": 0.7882192213320529,
+  "x_scaler_mean_max_difference_vs_seed42": 0.0,
+  "y_scaler_mean_max_difference_vs_seed42": 0.0
+}

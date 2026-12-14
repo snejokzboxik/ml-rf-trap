@@ -1,0 +1,57 @@
+{
+  "seed": 20260201,
+  "total_test_pool": 10395,
+  "selected_count": 200,
+  "strata": [
+    {
+      "stratum": "S1_<1.50mm",
+      "range_mm": [
+        0.0,
+        1.5
+      ],
+      "test_pop_count": 40,
+      "test_pop_fraction": 0.003848,
+      "selected_count": 40
+    },
+    {
+      "stratum": "S2_1.50-2.50mm",
+      "range_mm": [
+        1.5,
+        2.5
+      ],
+      "test_pop_count": 285,
+      "test_pop_fraction": 0.027417,
+      "selected_count": 40
+    },
+    {
+      "stratum": "S3_2.50-4.00mm",
+      "range_mm": [
+        2.5,
+        4.0
+      ],
+      "test_pop_count": 1631,
+      "test_pop_fraction": 0.156902,
+      "selected_count": 40
+    },
+    {
+      "stratum": "S4_4.00-5.50mm",
+      "range_mm": [
+        4.0,
+        5.5
+      ],
+      "test_pop_count": 3563,
+      "test_pop_fraction": 0.342761,
+      "selected_count": 40
+    },
+    {
+      "stratum": "S5_>=5.50mm",
+      "range_mm": [
+        5.5,
+        100.0
+      ],
+      "test_pop_count": 4876,
+      "test_pop_fraction": 0.469072,
+      "selected_count": 40
+    }
+  ]
+}

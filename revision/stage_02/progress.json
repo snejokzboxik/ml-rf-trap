@@ -1,0 +1,176 @@
+{
+  "active_experiment": "exp_i_observables",
+  "active_workers": 0,
+  "cpu_utilization_pct": 45.9,
+  "estimated_remaining_seconds": 0.0,
+  "experiments": {
+    "exp_b_mesh_conv": {
+      "completed": 600,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 18314.392775100132,
+      "total": 600
+    },
+    "exp_c_fine_mesh": {
+      "completed": 10,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 2435.606844899972,
+      "total": 10
+    },
+    "exp_f_forward_1000": {
+      "completed": 1000,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 6207.646140999452,
+      "total": 1000
+    },
+    "exp_f_forward_1000_h0500": {
+      "completed": 1000,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 1207.8336047998455,
+      "total": 1000
+    },
+    "exp_f_repro_rng42_full_dataset_100_104eb11_curr": {
+      "completed": 100,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 632.9171329999517,
+      "total": 100
+    },
+    "exp_f_repro_rng42_full_dataset_100_2ad37a6_hist": {
+      "completed": 100,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 122.0144246998243,
+      "total": 100
+    },
+    "exp_f_repro_test_split_first_100_104eb11_curr": {
+      "completed": 100,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 628.2071667000127,
+      "total": 100
+    },
+    "exp_f_repro_test_split_first_100_2ad37a6_hist": {
+      "completed": 100,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 117.48278629974811,
+      "total": 100
+    },
+    "exp_g_bias": {
+      "completed": 200,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 1255.54036860005,
+      "total": 200
+    },
+    "exp_g_noise": {
+      "completed": 1200,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 7579.412089100137,
+      "total": 1200
+    },
+    "exp_h_acceptance_1000": {
+      "completed": 1000,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 6334.637644599454,
+      "total": 1000
+    },
+    "exp_h_acceptance_1000_h0500": {
+      "completed": 1000,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 1192.9128163999121,
+      "total": 1000
+    },
+    "exp_i_observables": {
+      "completed": 250,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 2668.874991599907,
+      "total": 250
+    },
+    "exp_prov_30": {
+      "completed": 68,
+      "completion_pct": 100.0,
+      "failed": 0,
+      "pending": 0,
+      "pending_retry": 0,
+      "remaining": 0,
+      "running": 0,
+      "sum_task_runtime_s": 231.07922360001248,
+      "total": 68
+    }
+  },
+  "overall": {
+    "completed": 6728,
+    "completion_pct": 100.0,
+    "failed": 0,
+    "remaining": 0,
+    "total": 6728
+  },
+  "ram_percent": 35.4,
+  "ram_total_gb": 15.42,
+  "ram_used_gb": 5.47,
+  "session_completed_count": 50,
+  "session_elapsed_seconds": 188.49,
+  "session_throughput_tasks_per_min": 15.92,
+  "updated_at": "2026-12-13T18:33:00.995503+00:00"
+}

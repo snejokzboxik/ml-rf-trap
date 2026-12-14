@@ -1,131 +1,45 @@
-# ML RF Trap
+# Machine-learning estimation of electrode displacements in a quadrupole ion trap
 
-This repository contains a clean publication-ready version of a reproducible
-2D RF-trap inverse-modelling workflow:
+The PHYSSCR-159168 reproducibility release combines the original RF trap workflow and three validation stages. Start with the frozen outputs. No training or field calculation is needed for the checks below. See [REPORT.md](REPORT.md) for numerical provenance, computational costs and limitations. [Original README](README.original.md) retains the historical software instructions. The solver defaults on this branch differ from those used for the main CSV.
 
-```text
-FEM synthetic data -> inverse ML model -> prediction interface -> article figures
-```
+## 1. Get the complete checkout
 
-The forward model builds a four-electrode 2D geometry, solves Laplace's
-equation with Gmsh and scikit-fem, extracts three pseudopotential minima, and
-uses those six coordinates as inputs to an inverse regression model that
-predicts eight electrode-displacement coordinates.
+Use a short path on Windows and allow about 3 GB for checkout, Git objects and environments. Run these commands from PowerShell. Use Python 3.12.15 for the Stage 2/3 environment. On Unix use bin/python in place of Scripts/python.
 
-## Contents
+    git -c core.longpaths=true clone --branch revision/final-reproducibility --single-branch https://github.com/snejokzboxik/ml-rf-trap.git rf
+    cd rf
+    git rev-parse HEAD
+    python reproducibility/manifest.py
+    python -m venv .venv
+    .venv/Scripts/python -m pip install numpy==2.5.5 pandas==3.1.2 matplotlib==3.11.2
 
-- `src/rf_trap_forward/`: forward FEM utilities, inverse-model training/export
-  helpers, prediction CLI, and row-level FEM verification helpers.
-- `app_inverse_model_tk.py`: Tkinter GUI for saved inverse-model predictions.
-- `docs/USING_INVERSE_MODEL.md`: detailed CLI, CSV, GUI, units, and electrode
-  ordering reference.
-- `docs/figures/`: final article figures and the script used to regenerate
-  them.
-- `validation_results/inverse_model_merged_51974/`: final saved MLP model and
-  model metrics.
-- `validation_results/prediction_export_merged_51974/`: compact prediction
-  export used by downstream examples.
-- `validation_results/fem_order_prediction_dataset_100/` and
-  `validation_results/fem_order_prediction_dataset_2000/`: compact FEM-order
-  datasets for direct comparison or substitution.
-- `validation_results/article_fem_sample_51974/`: one compact source row used to
-  reproduce the numerical FEM article figure.
-- `validation_results/learning_curve_merged_29995/learning_curve_metrics.csv`:
-  metrics used by the learning-curve figure.
+[MANIFEST.sha256](MANIFEST.sha256) covers every tracked file except itself. The check hashes Git blobs and checks tracked working changes, avoiding platform-specific CRLF differences. Run it before regenerating files. Use ordinary Python without -O so assertions are enabled. Record the commit hash with any results.
 
-Large raw generated datasets, obsolete experiments, local caches, and non-final
-model artifacts are intentionally not included.
+## 2. Verify data, splits, case records and models
 
-## Installation
+    .venv/Scripts/python reproducibility/verify.py --join --plots
+    git diff --no-index --ignore-space-at-eol reproducibility/forward100.csv local_outputs/forward100.csv
 
-Use Python 3.11 or newer:
+Expect no differences. The script checks IDs, original split order, membership of the extension, all three SQLite integrity checks, predictions and model paths. Four large Stage 3 random forests are stored as three consecutive parts each. The join option checks their original SHA-256 values and creates missing joblib files without overwriting existing models. Keep the parts for verification. Archived databases are opened read-only. Work in a disposable copy for the stage-specific scripts because they can update checkpoints and exports.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[test]"
-```
+## 3. Read the reconstructed paper results
 
-On Unix-like systems, replace `.venv\Scripts\python` with
-`.venv/bin/python`.
+* local_outputs/table3.csv uses Stage 1 held-out predictions for Ridge, Random Forest and the archived MLP. It verifies all four error metrics against validation_results/inverse_model_merged_51974/metrics.csv.
+* local_outputs/table4.csv pools three matched distances per accepted configuration from the Stage 2 replay. [forward100.csv](reproducibility/forward100.csv) follows evaluation order. Join sample_id to the main CSV. Match columns follow the stored assignment order. See match_vs_true in the SQLite JSON for the permutations.
+* local_outputs/fig3.png through fig5.png are new plots of the stored data, using the original panel definitions. Figure 5 uses the earlier 29,995-row study. [Figure 6](reproducibility/harmonic_amplitudes.pdf) is available as an archived plot with aggregate statistics. No ten-case reconstruction is claimed.
 
-## CLI Prediction
+## 4. Optional direct MLP replay
 
-The default prediction model is
-`validation_results/inverse_model_merged_51974/mlp.joblib`.
+Only deserialize models from a trusted checkout. In a separate environment using Python 3.12.10, install the Stage 1 pins and compare predictions on all 10,395 cases.
 
-Run one direct prediction from three minima in millimetres:
+    python -m venv local_outputs/stage1
+    local_outputs/stage1/Scripts/python -m pip install -r revision/stage_01/requirements.txt
+    local_outputs/stage1/Scripts/python reproducibility/verify.py --predict
 
-```powershell
-python -m rf_trap_forward.predict_inverse --minima "-1.596,3.869;-1.836,-3.034;4.218,-1.076" --units mm
-```
+## 5. Inspect the validation studies
 
-Run batch prediction from a CSV:
+1. [Stage 1](revision/stage_01/README.md) contains statistical analyses, noise and bias, learning curves and bootstrap intervals. See scripts/analyze_experiments.py, postprocess.py and plot_results.py. For a full campaign, some intermediate arrays require regeneration.
+2. [Stage 2](revision/stage_02/README.md) documents FEM convergence, acceptance, forward checks and measurement errors. The archived database supplies scripts/export_and_analyze.py and scripts/plot_figures.py. The 100-case protocol is in scripts/exp_f_repro_100.py. Read the [mesh audit](revision/stage_02/MESH_PROVENANCE_AUDIT.md) before interpreting default settings.
+3. [Stage 3](revision/stage_03/README.md) documents observable selection, ML and statistics. Use the existing datasets, predictions and joined models. The analysis entry points are scripts/run_statistical_analysis.py, scripts/run_noise_and_ablation.py and scripts/plot_figures.py. Use the respective configs/requirements_freeze.txt for each FEM stage.
 
-```powershell
-python -m rf_trap_forward.predict_inverse --input-csv examples/example_minima_input.csv --output-csv validation_results/manual_predictions/predicted_displacements.csv --units m
-```
-
-Inputs are sorted into the training pipeline's canonical polar-angle order by
-default. See [docs/USING_INVERSE_MODEL.md](docs/USING_INVERSE_MODEL.md) for
-the full interface contract and output column definitions.
-
-## GUI Prediction
-
-Launch the Tkinter interface from the repository root:
-
-```powershell
-python app_inverse_model_tk.py
-```
-
-The GUI loads the final MLP by default, accepts direct minima or CSV input,
-shows Wolfram-order and FEM-order displacement vectors, and can export
-predictions to CSV.
-
-## Article Figures
-
-Final article figures are stored in `docs/figures/` as PNG, PDF, and SVG files:
-
-- `article_concept_pipeline.*`
-- `article_fem_connections.*`
-- `article_learning_curves.*`
-- `article_model_comparison.*`
-
-Regenerate them from the tracked compact artifacts with:
-
-```powershell
-python docs/figures/generate_article_figures.py
-```
-
-The generator validates tracked metric tables and uses
-`validation_results/article_fem_sample_51974/synthetic_clean_ml_row0.csv` for
-the numerical FEM connection comparison.
-
-## Included Datasets And Artifacts
-
-- `prediction_export_merged_51974`: 300-row prediction export with true
-  displacements, minima, saved-model predictions, and error summaries.
-- `fem_order_prediction_dataset_100`: first 100 rows converted to FEM order.
-- `fem_order_prediction_dataset_2000`: first 2,000 rows converted to FEM order.
-- `learning_curve_merged_29995/learning_curve_metrics.csv`: compact metrics for
-  figure regeneration.
-- `article_fem_sample_51974/synthetic_clean_ml_row0.csv`: representative clean
-  FEM sample for the article connection figure.
-
-All metre-valued columns end in `_m`; micrometre-valued columns end in `_um`.
-The documented Wolfram-to-FEM transform is `F1,F2,F3,F4 = -[W3,W1,W4,W2]`.
-
-## Validation
-
-Run the focused publication tests:
-
-```powershell
-python -m pytest -q tests/test_predict_inverse.py tests/test_export_prediction_dataset.py tests/test_verify_export_row_fem.py
-```
-
-Additional smoke checks:
-
-```powershell
-python -c "import rf_trap_forward; print(rf_trap_forward.__name__)"
-python -m rf_trap_forward.predict_inverse --minima "-1.596,3.869;-1.836,-3.034;4.218,-1.076" --units mm
-python docs/figures/generate_article_figures.py
-```
+For stage scripts set $env:PYTHONPATH='src;.' from the root and use the matching interpreter. The linked READMEs also describe full campaigns, which can be expensive. Historical reports describe the individual studies. Use the root report for the consolidated timing and file inventory.

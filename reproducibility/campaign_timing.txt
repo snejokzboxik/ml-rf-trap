@@ -1,0 +1,11 @@
+Stage 3 FEM campaign, first and last log records
+2026-12-14 09:59:07,653 [INFO] [stage3_fem_5000] Running 5000 FEM tasks with workers=6, mesh=0.100mm.
+2026-12-14 12:31:48,871 [INFO] [stage3_fem_5000] 5000/5000 (100.0%) | rate=32.8/min | ETA=0.0s | RAM=15.169/15.425GB
+
+Stage 2 forward campaign starts
+2026-12-13 20:11:34,235 [INFO] [exp_f_repro_rng42_full_dataset_100_2ad37a6_hist] Starting 100 tasks with workers=6, mesh_mm=0.5.
+2026-12-13 20:11:59,171 [INFO] [exp_f_repro_rng42_full_dataset_100_104eb11_curr] Starting 100 tasks with workers=6, mesh_mm=0.1.
+2026-12-13 20:13:52,668 [INFO] [exp_f_repro_test_split_first_100_2ad37a6_hist] Starting 100 tasks with workers=6, mesh_mm=0.5.
+2026-12-13 20:14:16,699 [INFO] [exp_f_repro_test_split_first_100_104eb11_curr] Starting 100 tasks with workers=6, mesh_mm=0.1.
+2026-12-13 20:16:10,958 [INFO] [exp_f_forward_1000] Starting 1000 tasks with workers=6, mesh_mm=None.
+2026-12-13 21:18:16,694 [INFO] [exp_f_forward_1000_h0500] Starting 1000 tasks with workers=6, mesh_mm=0.5.

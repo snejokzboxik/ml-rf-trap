@@ -1,0 +1,5 @@
+seed,accepted_rows_retained,searched_proposal_prefix,exact_eight_coordinate_matches,minimum_matched_index,maximum_matched_index,unrepresented_prefix_indices,attempted_denominator_recovered,caution
+20260721,9995,50000,9995,1,10000,5,False,"Unrepresented draws can be rejected, unretained, not computed, or excluded by merge filtering. End-of-run metadata absent; no acceptance rate inferred."
+20260723,20000,50000,20000,1,20000,0,False,"Unrepresented draws can be rejected, unretained, not computed, or excluded by merge filtering. End-of-run metadata absent; no acceptance rate inferred."
+20260725,2000,50000,2000,1,2000,0,False,"Unrepresented draws can be rejected, unretained, not computed, or excluded by merge filtering. End-of-run metadata absent; no acceptance rate inferred."
+31415,19979,50000,19979,1,20000,21,False,"Unrepresented draws can be rejected, unretained, not computed, or excluded by merge filtering. End-of-run metadata absent; no acceptance rate inferred."

@@ -1,0 +1,10 @@
+model_a,model_b,metric,difference_a_minus_b,ci_low,ci_high,excludes_zero,absolute_reduction,relative_reduction_percent
+optimized_mlp,optimized_ridge,coordinate_mae_um,-67.7213651879,-68.8026093925,-66.644922616,True,67.7213651879,39.6931132107
+optimized_mlp,optimized_ridge,coordinate_rmse_um,-77.4452912936,-78.6533687721,-76.2458038882,True,77.4452912936,36.9379766305
+optimized_mlp,optimized_ridge,mean_position_error_um,-100.573881662,-102.153364999,-98.9695052952,True,100.573881662,38.0801233796
+optimized_mlp,optimized_random_forest,coordinate_mae_um,-26.5715749299,-27.291877753,-25.8510914364,True,26.5715749299,20.5245198328
+optimized_mlp,optimized_random_forest,coordinate_rmse_um,-28.1846344145,-28.9865309089,-27.4014583184,True,28.1846344145,17.5712048276
+optimized_mlp,optimized_random_forest,mean_position_error_um,-39.2425824681,-40.3387730365,-38.1449888793,True,39.2425824681,19.352301092
+optimized_mlp,training_mean,coordinate_mae_um,-147.283422999,-148.70731137,-145.849084446,True,147.283422999,58.8722909599
+optimized_mlp,training_mean,coordinate_rmse_um,-156.589536381,-158.066452349,-155.135138303,True,156.589536381,54.2193825484
+optimized_mlp,training_mean,mean_position_error_um,-219.045318443,-221.172389498,-216.902129103,True,219.045318443,57.2543762007

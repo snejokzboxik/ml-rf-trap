@@ -1,0 +1,12 @@
+{
+  "n_train_valid": 4000,
+  "n_test_valid": 1000,
+  "opp_min_x_um_sd": 173.32430750147367,
+  "opp_min_y_um_sd": 170.91335206771518,
+  "opp_min_r_um_median": 211.75279605682115,
+  "opp_min_eig1_median": 443384865.68785167,
+  "opp_min_eig2_median": 443481470.50097835,
+  "opp_eig_anisotropy_median_pct": 0.013277432495267371,
+  "opp_x_vs_in_centroid_x_pearson": 0.17968677820269158,
+  "opp_y_vs_in_centroid_y_pearson": 0.22293935274148166
+}

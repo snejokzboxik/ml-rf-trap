@@ -1,0 +1,21 @@
+{
+  "name": "fresh_mlp",
+  "fit_seconds": 102.27172039999277,
+  "n_training": 41579,
+  "warnings": [],
+  "epochs": 155,
+  "trainable_parameters": 9672,
+  "loss": 0.1023715335335805,
+  "best_validation_r2": 0.7882192213320529,
+  "coordinate_mae_um": 102.8910149204127,
+  "coordinate_rmse_um": 132.2177665079339,
+  "max_coordinate_error_um": 530.8272045002353,
+  "p95_absolute_coordinate_error_um": 269.7050508766767,
+  "mean_position_error_um": 163.5373468106889,
+  "median_position_error_um": 150.774994906367,
+  "p95_position_error_um": 332.8637713099589,
+  "max_position_error_um": 564.4018134726706,
+  "mean_component_r2": 0.790388921225048,
+  "max_prediction_difference_um": 9.75781955236954e-13,
+  "inference_seconds": 0.021513100000447594
+}

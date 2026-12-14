@@ -1,0 +1,22 @@
+{
+  "training_size": 16000,
+  "seed": 159181,
+  "coordinate_mae_um": 104.3372079857574,
+  "coordinate_rmse_um": 133.91004292991545,
+  "max_coordinate_error_um": 543.3194144128246,
+  "p95_absolute_coordinate_error_um": 272.7157811475293,
+  "mean_position_error_um": 165.67043460321847,
+  "median_position_error_um": 152.34215281298682,
+  "p95_position_error_um": 336.16470265746216,
+  "max_position_error_um": 579.5394881770677,
+  "mean_component_r2": 0.7849912795064473,
+  "name": "mlp_n16000_s159181",
+  "fit_seconds": 49.70342869999877,
+  "n_training": 16000,
+  "warnings": [],
+  "epochs": 206,
+  "trainable_parameters": 9672,
+  "loss": 0.10025290100199967,
+  "best_validation_r2": 0.7898136399307925,
+  "inference_seconds": 0.019811899997876026
+}

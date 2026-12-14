@@ -1,0 +1,120 @@
+{
+  "ridge": [
+    {
+      "regressor__regressor__alpha": 0.0001
+    },
+    {
+      "regressor__regressor__alpha": 0.001
+    },
+    {
+      "regressor__regressor__alpha": 0.01
+    },
+    {
+      "regressor__regressor__alpha": 0.1
+    },
+    {
+      "regressor__regressor__alpha": 1
+    },
+    {
+      "regressor__regressor__alpha": 10
+    },
+    {
+      "regressor__regressor__alpha": 100
+    }
+  ],
+  "random_forest": [
+    {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    {
+      "n_estimators": 500,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    {
+      "n_estimators": 300,
+      "max_depth": 24,
+      "min_samples_leaf": 2,
+      "max_features": 1.0
+    },
+    {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": 0.75
+    },
+    {
+      "n_estimators": 300,
+      "max_depth": 16,
+      "min_samples_leaf": 5,
+      "max_features": 0.75
+    }
+  ],
+  "mlp": [
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "regressor__regressor__alpha": 0.0001,
+      "regressor__regressor__learning_rate_init": 0.001,
+      "regressor__regressor__batch_size": 32
+    },
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "regressor__regressor__alpha": 0.001,
+      "regressor__regressor__learning_rate_init": 0.001,
+      "regressor__regressor__batch_size": 128
+    },
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        64,
+        64
+      ],
+      "regressor__regressor__alpha": 0.0001,
+      "regressor__regressor__learning_rate_init": 0.001,
+      "regressor__regressor__batch_size": 64
+    },
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        256,
+        128
+      ],
+      "regressor__regressor__alpha": 0.0001,
+      "regressor__regressor__learning_rate_init": 0.001,
+      "regressor__regressor__batch_size": 128
+    },
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        128,
+        128,
+        64
+      ],
+      "regressor__regressor__alpha": 0.001,
+      "regressor__regressor__learning_rate_init": 0.0005,
+      "regressor__regressor__batch_size": 128
+    },
+    {
+      "regressor__regressor__hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "regressor__regressor__alpha": 0.01,
+      "regressor__regressor__learning_rate_init": 0.003,
+      "regressor__regressor__batch_size": 64
+    }
+  ]
+}
