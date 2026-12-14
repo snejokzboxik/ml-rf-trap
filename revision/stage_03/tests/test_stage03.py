@@ -143,3 +143,31 @@ def test_ml_predictions_bootstrap_and_figures_if_present():
         for ext in (".pdf", ".png", ".csv"):
             fp = STAGE3_DIR / "figures" / f"{stem}{ext}"
             assert fp.exists() and fp.stat().st_size > 100
+
+
+def test_reports_exist_and_original_files_untouched():
+    for rname in (
+        "README.md",
+        "REPORT.md",
+        "FEM_REPORT.md",
+        "ML_REPORT.md",
+        "STATISTICAL_REPORT.md",
+        "PERFORMANCE_REPORT.md",
+    ):
+        rp = STAGE3_DIR / rname
+        assert rp.exists() and rp.stat().st_size > 500, f"Missing or tiny report: {rname}"
+
+    import shutil
+
+    # Verify original source CSV checksum unchanged
+    manifest = json.loads((STAGE3_DIR / "datasets" / "dataset_manifest.json").read_text(encoding="utf-8"))
+    assert sha256_file(REPO_ROOT / manifest["source_csv"]) == manifest["source_csv_sha256"]
+
+    git_exe = shutil.which("git")
+    if git_exe and (REPO_ROOT / ".git").exists():
+        diff_out = subprocess.check_output(
+            [git_exe, "diff", "82f40fac4970bdf0b52d0246bc137ae1ea33fc6a", "--", "src/", "validation_results/", "revision/stage_02/"],
+            cwd=REPO_ROOT,
+            text=True,
+        ).strip()
+        assert diff_out == "", f"Untouched paths modified:\n{diff_out}"
