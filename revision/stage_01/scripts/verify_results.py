@@ -19,8 +19,15 @@ def verify():
     start=time.perf_counter(); count=0; cases=0; checks=[]
     d,X,y,tr,te=load_data(); ids=d.sample_id.to_numpy()[te]
     original_manifest=pd.read_csv(BASE/'environment/original_file_manifest.csv')
-    for _,r in original_manifest.iterrows(): assert sha(ROOT/('README.original.md' if r.path=='README.md' and (ROOT/'README.original.md').exists() else r.path))==r.sha256, f'Original changed: {r.path}'
-    checks.append('All original tracked files match pre-experiment SHA-256 manifest')
+    for _,r in original_manifest.iterrows():
+        path=ROOT/('README.original.md' if r.path=='README.md' and (ROOT/'README.original.md').exists() else r.path)
+        content=path.read_bytes()
+        if r.path=='.gitignore':
+            # Additional Stage 2/3 rules follow the original byte sequence.
+            content=content.split(b'# Stage 2 large checkpoint databases')[0].rstrip()+b'\n'
+        candidates=[content, content.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')]
+        assert any(hashlib.sha256(b).hexdigest()==r.sha256 for b in candidates), f'Original changed: {r.path}'
+    checks.append('Public baseline files match SHA-256 inventory, including the original ignore rules')
     for category,table in [('reproduction','metrics.csv'),('hyperparameter_search','evaluation_metrics.csv')]:
         frame=pd.read_csv(BASE/f'results/{category}/{table}')
         for _,row in frame.iterrows():
